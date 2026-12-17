@@ -18,9 +18,7 @@ export class ProductService {
   }
 
   verifyId(id: string): Observable<boolean> {
-    return this.http.get<boolean>(`${this.baseUrl}/verification`, {
-      params: { id },
-    });
+    return this.http.get<boolean>(`${this.baseUrl}/verification/${id}`);
   }
 
   create(product: Product): Observable<unknown> {
@@ -28,10 +26,10 @@ export class ProductService {
   }
 
   update(product: Product): Observable<unknown> {
-    return this.http.put(this.baseUrl, product);
+    return this.http.put(`${this.baseUrl}/${product.id}`, product);
   }
 
   remove(id: string): Observable<unknown> {
-    return this.http.delete(this.baseUrl, { params: { id } });
+    return this.http.delete(`${this.baseUrl}/${id}`);
   }
 }

@@ -1,0 +1,108 @@
+<app-bp-header />
+<section class="product-form">
+  <div class="product-form__card">
+    <h1 class="product-form__title">{{ title() }}</h1>
+    <form class="product-form__fields" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="product-form__group">
+        <label class="product-form__label" for="id">ID</label>
+        <input
+          id="id"
+          class="product-form__input"
+          type="text"
+          formControlName="id"
+          [class.product-form__input--error]="hasError('id')"
+        />
+        @if (hasError('id')) {
+          <p class="product-form__error">{{ errorFor('id') }}</p>
+        }
+      </div>
+
+      <div class="product-form__group">
+        <label class="product-form__label" for="name">Nombre</label>
+        <input
+          id="name"
+          class="product-form__input"
+          type="text"
+          formControlName="name"
+          [class.product-form__input--error]="hasError('name')"
+        />
+        @if (hasError('name')) {
+          <p class="product-form__error">{{ errorFor('name') }}</p>
+        }
+      </div>
+
+      <div class="product-form__group">
+        <label class="product-form__label" for="description">Descripción</label>
+        <input
+          id="description"
+          class="product-form__input"
+          type="text"
+          formControlName="description"
+          [class.product-form__input--error]="hasError('description')"
+        />
+        @if (hasError('description')) {
+          <p class="product-form__error">{{ errorFor('description') }}</p>
+        }
+      </div>
+
+      <div class="product-form__group">
+        <label class="product-form__label" for="logo">Logo</label>
+        <input
+          id="logo"
+          class="product-form__input"
+          type="text"
+          formControlName="logo"
+          [class.product-form__input--error]="hasError('logo')"
+        />
+        @if (hasError('logo')) {
+          <p class="product-form__error">{{ errorFor('logo') }}</p>
+        }
+      </div>
+
+      <div class="product-form__group">
+        <label class="product-form__label" for="date_release">Fecha Liberación</label>
+        <input
+          id="date_release"
+          class="product-form__input"
+          type="date"
+          formControlName="date_release"
+          [min]="today"
+          [class.product-form__input--error]="hasError('date_release')"
+        />
+        @if (hasError('date_release')) {
+          <p class="product-form__error">{{ errorFor('date_release') }}</p>
+        }
+      </div>
+
+      <div class="product-form__group">
+        <label class="product-form__label product-form__label--muted" for="date_revision">Fecha Revisión</label>
+        <input
+          id="date_revision"
+          class="product-form__input"
+          type="date"
+          formControlName="date_revision"
+          [class.product-form__input--error]="hasError('date_revision')"
+        />
+        @if (hasError('date_revision')) {
+          <p class="product-form__error">{{ errorFor('date_revision') }}</p>
+        }
+      </div>
+
+      @if (groupError()) {
+        <p class="product-form__error product-form__error--group">{{ groupError() }}</p>
+      }
+      @if (submitError()) {
+        <p class="product-form__error product-form__error--group">{{ submitError() }}</p>
+      }
+
+      <div class="product-form__actions">
+        <button class="product-form__button product-form__button--secondary" type="button" (click)="onReset()">
+          Reiniciar
+        </button>
+        <button class="product-form__button product-form__button--primary" type="submit" [disabled]="submitting()">
+          {{ isEdit() ? 'Guardar' : 'Enviar' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

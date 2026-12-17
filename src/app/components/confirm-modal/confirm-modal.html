@@ -1,0 +1,17 @@
+@if (visible()) {
+  <div class="confirm-modal__overlay" role="presentation">
+    <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <p id="confirm-modal-title" class="confirm-modal__message">
+        Estas seguro de eliminar el producto {{ productName() }}?
+      </p>
+      <div class="confirm-modal__actions">
+        <button class="confirm-modal__button confirm-modal__button--secondary" type="button" (click)="cancelled.emit()">
+          Cancelar
+        </button>
+        <button class="confirm-modal__button confirm-modal__button--primary" type="button" (click)="confirmed.emit()">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+}

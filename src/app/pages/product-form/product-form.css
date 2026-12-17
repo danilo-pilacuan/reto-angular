@@ -1,0 +1,128 @@
+.product-form {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+}
+
+.product-form__card {
+  background: #fff;
+  border-radius: 0.25rem;
+  padding: 2rem 2.5rem 2.5rem;
+}
+
+.product-form__title {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1f2933;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #3e4c59;
+}
+
+.product-form__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2rem;
+  row-gap: 1.25rem;
+}
+
+.product-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.product-form__label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1f2933;
+}
+
+.product-form__label--muted {
+  color: #9aa5b1;
+}
+
+.product-form__input {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cbd2d9;
+  border-radius: 0.25rem;
+  font-size: 0.95rem;
+  color: #1f2933;
+}
+
+.product-form__input:focus {
+  outline: 2px solid #fdd930;
+  outline-offset: 1px;
+}
+
+.product-form__input--error {
+  border-color: #e12d39;
+}
+
+.product-form__input:disabled {
+  background: #f5f7fa;
+  color: #7b8794;
+}
+
+.product-form__error {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #e12d39;
+}
+
+.product-form__error--group {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.product-form__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.product-form__button {
+  min-width: 8rem;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.product-form__button--secondary {
+  background: #e4e9f0;
+  color: #3e4c59;
+}
+
+.product-form__button--secondary:hover {
+  background: #d7dde6;
+}
+
+.product-form__button--primary {
+  background: #f9e79b;
+  color: #a08b3d;
+}
+
+.product-form__button--primary:hover {
+  background: #f5df7e;
+}
+
+.product-form__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media screen and (max-width: 650px) {
+  .product-form__fields {
+    grid-template-columns: 1fr;
+  }
+
+  .product-form__card {
+    padding: 1.5rem 1.25rem 2rem;
+  }
+}

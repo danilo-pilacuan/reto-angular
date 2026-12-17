@@ -1,0 +1,11 @@
+@if (open()) {
+  <div class="context-menu__backdrop" (click)="closed.emit()"></div>
+  <div class="context-menu" role="menu">
+    <button class="context-menu__item" type="button" role="menuitem" (click)="editSelected.emit()">
+      Editar
+    </button>
+    <button class="context-menu__item context-menu__item--danger" type="button" role="menuitem" (click)="deleteSelected.emit()">
+      Eliminar
+    </button>
+  </div>
+}
