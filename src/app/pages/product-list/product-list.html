@@ -1,0 +1,96 @@
+<section class="product-list">
+  <header class="product-list__header">
+    <div class="product-list__brand">
+      <span class="product-list__logo-badge">BP</span>
+      <h1 class="product-list__title">Productos financieros</h1>
+    </div>
+    <div class="product-list__toolbar">
+      <div class="product-list__search">
+        <input
+          class="product-list__search-input"
+          type="text"
+          placeholder="Search..."
+          aria-label="Buscar productos"
+          [value]="searchTerm()"
+          (input)="onSearch($any($event.target).value)"
+        />
+      </div>
+      <button class="product-list__add-button" type="button" title="Agregar">
+        +
+      </button>
+    </div>
+  </header>
+
+  @switch (state()) {
+    @case ('loading') {
+      <p class="product-list__status">Cargando productos...</p>
+    }
+    @case ('error') {
+      <div class="product-list__alert" role="alert">
+        <p class="product-list__alert-text">{{ errorMessage() }}</p>
+        <button class="product-list__alert-retry" type="button" (click)="retry()">
+          Reintentar
+        </button>
+      </div>
+    }
+    @case ('ready') {
+      @if (filtered().length === 0) {
+        <p class="product-list__status">Sin resultados para la busqueda.</p>
+      } @else {
+        <div class="product-list__table-wrapper">
+          <table class="product-list__table">
+            <thead>
+              <tr class="product-list__row product-list__row--head">
+                <th class="product-list__cell product-list__cell--head">Logo</th>
+                <th class="product-list__cell product-list__cell--head">Nombre</th>
+                <th class="product-list__cell product-list__cell--head">Descripción</th>
+                <th class="product-list__cell product-list__cell--head">Fecha de liberación</th>
+                <th class="product-list__cell product-list__cell--head">Fecha de revisión</th>
+                <th class="product-list__cell product-list__cell--head">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (product of paged(); track product.id) {
+                <tr class="product-list__row">
+                  <td class="product-list__cell">
+                    <img
+                      class="product-list__logo"
+                      [src]="product.logo"
+                      [alt]="'Logo de ' + product.name"
+                      loading="lazy"
+                    />
+                  </td>
+                  <td class="product-list__cell">{{ product.name }}</td>
+                  <td class="product-list__cell">{{ product.description }}</td>
+                  <td class="product-list__cell">{{ product.date_release | date: 'dd/MM/yyyy' }}</td>
+                  <td class="product-list__cell">{{ product.date_revision | date: 'dd/MM/yyyy' }}</td>
+                  <td class="product-list__cell">
+                    <button class="product-list__menu-button" type="button" aria-label="Menú de acciones">
+                      ⋮
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <footer class="product-list__footer">
+          <span class="product-list__count">{{ filtered().length }} Resultados</span>
+          <div class="product-list__pager">
+            <label class="product-list__pager-label" for="page-size">Cantidad</label>
+            <select
+              id="page-size"
+              class="product-list__pager-select"
+              [value]="pageSize()"
+              (change)="onPageSizeChange(+$any($event.target).value)"
+            >
+              @for (size of pageSizes; track size) {
+                <option class="product-list__pager-option" [value]="size">{{ size }}</option>
+              }
+            </select>
+          </div>
+        </footer>
+      }
+    }
+  }
+</section>
