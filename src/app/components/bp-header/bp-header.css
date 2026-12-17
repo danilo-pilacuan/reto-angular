@@ -5,5 +5,19 @@
 }
 
 .bp-header__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bp-header__mark {
   display: block;
+}
+
+.bp-header__text {
+  color: #072146;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
 }
